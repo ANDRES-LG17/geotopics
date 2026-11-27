@@ -15,7 +15,7 @@ export const siteConfig = {
    */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://geotopics.vercel.app",
 
-  email: "anlog3@ulaval.ca",
+  email: "alozada6890@gmail.com",
 
   /**
    * LinkedIn tient lieu de CV : c'est le profil professionnel canonique,
