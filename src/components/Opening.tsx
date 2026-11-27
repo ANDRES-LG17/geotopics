@@ -26,11 +26,14 @@ import GeodesicMark from "./GeodesicMark";
    `lg:` pour les écrans plus larges.
    -------------------------------------------------------------------------- */
 
-/** Hauteur du bloc. Le vide au-dessus et en dessous fait tout le travail. */
-const PADDING = "py-24 sm:py-32 lg:py-48";
+/**
+ * Hauteur du bloc. Réduite de moitié depuis que l'accueil est le portfolio :
+ * l'ouverture doit laisser voir les projets presque tout de suite.
+ */
+const PADDING = "py-10 sm:py-12 lg:py-12";
 
 /** Taille du titre. C'est le principal levier de « présence ». */
-const TITLE_SIZE = "text-5xl sm:text-6xl lg:text-7xl";
+const TITLE_SIZE = "text-4xl sm:text-5xl lg:text-6xl";
 
 /** Largeur de la colonne de texte : au-delà, la lecture devient pénible. */
 const TEXT_WIDTH = "max-w-lg";
@@ -48,9 +51,11 @@ const TEXT_WIDTH = "max-w-lg";
  */
 const GLOBE_BOX = [
   "absolute top-1/2 -translate-y-1/2",
-  "right-[-34vw] w-[96vw] opacity-25",
-  "sm:right-[-20vw] sm:w-[78vw] sm:opacity-40",
-  "lg:right-[-5vw] lg:w-[50vw] lg:max-w-[760px] lg:opacity-100",
+  // Moitié des dimensions d'origine (96 / 78 / 50 vw), décalages compris :
+  // la sphère garde la même façon de sortir de l'écran, en plus petit.
+  "right-[-17vw] w-[48vw] opacity-25",
+  "sm:right-[-10vw] sm:w-[39vw] sm:opacity-40",
+  "lg:right-[-2.5vw] lg:w-[25vw] lg:max-w-[380px] lg:opacity-100",
 ].join(" ");
 
 /**
@@ -94,7 +99,11 @@ export default function Opening() {
             eo<span className="text-brand">Topics</span>
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-fg-muted sm:text-xl">
+          <p className="mt-2 text-lg font-semibold tracking-tight text-fg sm:text-xl">
+            {t("byline")}
+          </p>
+
+          <p className="mt-4 text-lg leading-relaxed text-fg-muted sm:text-xl">
             {t("blurb")}
           </p>
         </div>

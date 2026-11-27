@@ -5,6 +5,8 @@ date: "2026-05-18"
 category: "cad"
 tools: ["FME", "AutoCAD Map 3D", "Python", "ArcGIS Pro"]
 storyMapUrl: null
+# Entrée modèle, pas un projet réel : masquée du portfolio.
+draft: true
 ---
 
 Getting an AutoCAD drawing to talk to a geodatabase sounds simple: a DWG holds geometry, a GIS stores geometry. In practice, the conversion almost always fails in the same place — not on the geometry itself, but on everything surrounding it.

@@ -38,8 +38,12 @@ const FILENAME_RE = /^(.+)\.(fr|en)\.md$/;
  * Les brouillons ne sortent pas du développement. Un seul interrupteur, pour
  * que la règle reste facile à tenir en tête : en production, une entrée
  * `draft: true` n'existe pas — aucune page, aucun lien, aucune URL devinable.
+ *
+ * `HIDE_DRAFTS=1` les masque aussi en développement : on voit alors, en
+ * direct, exactement ce que montrera le site publié.
  */
-const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
+const SHOW_DRAFTS =
+  process.env.NODE_ENV !== "production" && process.env.HIDE_DRAFTS !== "1";
 
 type FrontMatter = {
   title?: string;
@@ -58,6 +62,15 @@ type FrontMatter = {
 function readingMinutes(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
+}
+
+/**
+ * Typographie française : l'espace devant « ? ! : ; » et à l'intérieur des
+ * guillemets devient insécable. Sans cela, le navigateur peut renvoyer le
+ * point d'interrogation seul à la ligne sous un titre de vignette.
+ */
+function frenchSpacing(text: string): string {
+  return text.replace(/ ([?!:;»])/g, " $1").replace(/« /g, "« ");
 }
 
 function listFiles(): string[] {
@@ -87,7 +100,7 @@ function parseFile(filename: string): { meta: EntryMeta; body: string } | null {
     meta: {
       slug,
       locale: locale as Locale,
-      title: front.title ?? slug,
+      title: locale === "fr" ? frenchSpacing(front.title ?? slug) : (front.title ?? slug),
       description: front.description ?? "",
       date: front.date ?? "1970-01-01",
       // Une catégorie inconnue retombe sur « gis » plutôt que de casser le build.

@@ -7,7 +7,7 @@
   },
   "nav": {
     "home": "Home",
-    "blog": "Notebook",
+    "blog": "Projects",
     "about": "About",
     "menu": "Menu",
     "openMenu": "Open menu",
@@ -18,7 +18,10 @@
   "home": {
     "metaTitle": "A geomatics notebook",
     "metaDescription": "I document my geomatics projects here — Story Maps, GIS, CAD and web mapping — along with the problems I run into building them.",
-    "blurb": "A geomatics notebook: GIS, CAD and web mapping. I document my projects here, and what I learn building them."
+    "eyebrow": "Andrés Lozada — geomatics specialist, Québec City",
+    "collectionLabel": "Projects — drag, or use the arrow keys",
+    "byline": "Portfolio — Andrés Lozada",
+    "blurb": "Geomatics specialist in Québec City — spatial analysis, web mapping and photogrammetry. My projects, filterable by type."
   },
   "carousel": {
     "label": "Featured work",
@@ -44,7 +47,7 @@
     },
     "readingTime": "{minutes} min read",
     "toolsUsed": "Tools",
-    "backToList": "Back to the notebook",
+    "backToList": "Back to projects",
     "empty": "No entries published yet.",
     "noResults": "No entries in this category yet.",
     "shareOnLinkedin": "Share on LinkedIn",
@@ -67,39 +70,89 @@
   },
   "about": {
     "metaTitle": "About",
-    "metaDescription": "Who I am, what I work on in geomatics, and the tools I use day to day.",
+    "metaDescription": "Andrés Lozada, geomatics specialist in Québec City and PhD in geographical sciences: geospatial projects, data analysis and scientific writing, with technical rigour.",
     "heading": "About",
-    "role": "Geomatics — GIS, CAD and cartography",
-    "bio1": "I work at the intersection of geomatics and technical drafting. Concretely: I spend my days turning territorial data — surveys, imagery, municipal databases, CAD drawings — into something legible that people can decide on.",
-    "bio2": "What interests me most is where the two chains meet. CAD describes a drawing, GIS describes a territory; making them talk to each other means rebuilding meaning, not just converting files. It is the subject that comes up most often in this notebook.",
-    "bio3": "I live in Quebec and work in both French and English.",
-    "linkedinCta": "My background on LinkedIn",
-    "sections": {
-      "toolbox": "My toolbox",
-      "languages": "Languages",
-      "elsewhere": "Elsewhere"
+    "role": "Geomatics specialist",
+    "headline": "Hi, I'm Andrés.",
+    "subline": "Geomatics, data analysis and applied territorial research.",
+    "lede": "Passionate about understanding the territory, I combine technical rigour and a scientific approach to inform the decisions that shape it.",
+    "story": "My work covers the whole chain: from geospatial acquisition to spatial analysis, from databases to web applications, from field surveys to scientific writing. What ties it together: asking the right questions and producing results (a map, a dashboard, a report) that decision-makers, technical teams and citizens can make their own. An engineer by training with a PhD in geographical sciences from Université Laval, I always look for the same balance: solid data, a clear method and a useful result.",
+    "photoAlt": "Portrait of Andrés Lozada",
+    "photoPending": "Photo coming soon",
+    "galleryLabel": "A few moments in the field, at conferences and beyond",
+    "skillsHeading": "What I bring to a team",
+    "skillsIntro": "Whatever the field: environment, transportation, planning, infrastructure or research.",
+    "skills": {
+      "data": {
+        "title": "Reliable data, from the source",
+        "text": "I acquire, check and document geospatial data so that everyone can rely on it.",
+        "tags": [
+          "Acquisition",
+          "Quality control",
+          "Reference systems",
+          "Metadata"
+        ]
+      },
+      "analysis": {
+        "title": "Analysing space to answer a real question",
+        "text": "I turn a planning, business or research question into a reproducible spatial analysis, and I state clearly what it can conclude.",
+        "tags": [
+          "Spatial analysis",
+          "Statistics",
+          "Modelling",
+          "Critical thinking"
+        ]
+      },
+      "automation": {
+        "title": "Automating and structuring information",
+        "text": "I design spatial databases and automated processing chains that save time and reduce errors.",
+        "tags": [
+          "Python",
+          "SQL / PostGIS",
+          "ETL",
+          "API"
+        ]
+      },
+      "communication": {
+        "title": "Making information clear to everyone",
+        "text": "Map, dashboard, web application or report: I pick the right format so that everyone grasps the essentials quickly.",
+        "tags": [
+          "Web mapping",
+          "Visualisation",
+          "Writing",
+          "Plain language"
+        ]
+      },
+      "bridge": {
+        "title": "Bridging people and technology",
+        "text": "I work with experts, decision-makers and citizens: understanding the need, building it into the solution, reporting back.",
+        "tags": [
+          "Stakeholder engagement",
+          "Project management",
+          "Interdisciplinarity",
+          "Trilingual"
+        ]
+      },
+      "learning": {
+        "title": "Learning fast, using AI with judgment",
+        "text": "I quickly take on new tools, AI included, while keeping validation and judgment at the centre.",
+        "tags": [
+          "GeoAI",
+          "Continuous learning",
+          "Validation",
+          "Adaptability"
+        ]
+      }
     },
-    "toolboxNote": "The tools I reach for most often.",
-    "toolGroups": {
-      "gis": "GIS and spatial analysis",
-      "cad": "CAD and surveying",
-      "dev": "Development and data",
-      "web": "Web mapping"
-    },
-    "languageLevels": {
-      "french": "French",
-      "frenchLevel": "Fluent — working language",
-      "english": "English",
-      "englishLevel": "Fluent — working language",
-      "spanish": "Spanish",
-      "spanishLevel": "Native"
-    },
-    "writeMe": "To reach me, write to:"
+    "toolboxHeading": "Toolbox",
+    "linkedinCta": "My full background on LinkedIn"
   },
   "footer": {
-    "tagline": "Notes on geomatics, CAD and cartography.",
+    "kicker": "Contact",
+    "role": "I turn territorial data into maps that help people decide.",
+    "emailLabel": "Email",
+    "linksLabel": "Andrés Lozada online",
     "navHeading": "Navigation",
-    "connectHeading": "Elsewhere",
     "rights": "All rights reserved.",
     "builtWith": "Built with Next.js, deployed on Vercel."
   },

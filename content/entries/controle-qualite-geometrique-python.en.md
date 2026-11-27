@@ -5,6 +5,8 @@ date: "2026-03-09"
 category: "gis"
 tools: ["Python", "GeoPandas", "Shapely", "QGIS"]
 storyMapUrl: null
+# Entrée modèle, pas un projet réel : masquée du portfolio.
+draft: true
 ---
 
 A spatial analysis is only as good as its input data. Yet quality control is still often a quick visual inspection in the GIS software — the equivalent of proofreading a spreadsheet by scrolling past it.

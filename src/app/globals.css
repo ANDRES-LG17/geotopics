@@ -177,6 +177,98 @@ html {
 }
 
 /* --------------------------------------------------------------------------
+   Bande défilante de la boîte à outils (page « À propos »).
+
+   Reprise à l'identique de la barre « Tools marquee » du projet Viksiom
+   (assets/css/styles.css) : masque 12 % / 88 %, 32 s linéaire, 56 px entre
+   les noms, 20 px en graisse 800, gris #CDD6D2, interlettrage −0,02 em,
+   pause au survol. Seule la police reste celle du site (Geist).
+
+   Une correction : chez Viksiom l'écart est un `gap`, ce qui décale la boucle
+   d'un demi-écart (28 px) à chaque tour. Ici chaque nom porte sa marge à
+   droite : la moitié de la bande vaut exactement une copie, la boucle est
+   sans saut. Immobile en mouvement réduit.
+   -------------------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+
+.marquee-track span {
+  margin-right: 56px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #cdd6d2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    row-gap: 8px;
+  }
+  .marquee-track span[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bande de photos (« À propos ») : la même mécanique que la barre ci-dessus,
+   en plus lent, avec de petites vignettes. Elle accompagne le texte sans le
+   concurrencer. Même marge à droite (pas de `gap`) pour une boucle sans saut.
+   Immobile en mouvement réduit.
+   -------------------------------------------------------------------------- */
+.photo-band {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.photo-band-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 135s linear infinite;
+}
+
+.photo-band-track > * {
+  margin-right: 16px;
+}
+
+.photo-band:hover .photo-band-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-band-track {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Apparition au défilement.
 
    Piloté par le composant `Reveal` : il pose `data-reveal="pending"` sur

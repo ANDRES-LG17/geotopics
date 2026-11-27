@@ -5,6 +5,8 @@ date: "2026-05-18"
 category: "cad"
 tools: ["FME", "AutoCAD Map 3D", "Python", "ArcGIS Pro"]
 storyMapUrl: null
+# Entrée modèle, pas un projet réel : masquée du portfolio.
+draft: true
 ---
 
 Faire dialoguer un plan AutoCAD et une géodatabase paraît simple : un DWG contient des géométries, un SIG stocke des géométries. En pratique, la conversion échoue presque toujours au même endroit — non pas sur la géométrie, mais sur tout ce qui l'entoure.

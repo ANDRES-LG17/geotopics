@@ -5,6 +5,8 @@ date: "2026-03-09"
 category: "gis"
 tools: ["Python", "GeoPandas", "Shapely", "QGIS"]
 storyMapUrl: null
+# Entrée modèle, pas un projet réel : masquée du portfolio.
+draft: true
 ---
 
 Une analyse spatiale ne vaut que ce que valent ses données d'entrée. Pourtant, le contrôle qualité reste souvent une inspection visuelle rapide dans le logiciel SIG — ce qui revient à relire un tableur en le survolant.

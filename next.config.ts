@@ -31,6 +31,19 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      {
+        // L'ancienne liste du carnet est devenue l'accueil. Les filtres
+        // (`?category=…&q=…`) suivent tout seuls : Next transmet la requête.
+        // Temporaire (307) tant que les URL des projets ne sont pas fixées.
+        source: "/:locale(fr|en)/blog",
+        destination: "/:locale",
+        permanent: false,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

@@ -6,7 +6,7 @@ category: "lab"
 tools: ["Python", "GeoPandas", "GDAL", "QGIS", "MapLibre GL JS", "OpenStreetMap"]
 storyMapUrl: null
 lab: "modes-quebec-levis"
-cover: null
+cover: "/covers/modes-quebec-levis-v1.webp"
 # La page se réduit à la carte : ni titre, ni texte, ni navigation.
 # Le texte viendra dans geodata/07-modes-quebec-levis/40-livrables/.
 # À retirer quand la carte sera approuvée et l'article intégré.

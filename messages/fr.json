@@ -7,7 +7,7 @@
   },
   "nav": {
     "home": "Accueil",
-    "blog": "Carnet",
+    "blog": "Projets",
     "about": "À propos",
     "menu": "Menu",
     "openMenu": "Ouvrir le menu",
@@ -18,7 +18,10 @@
   "home": {
     "metaTitle": "Carnet de géomatique",
     "metaDescription": "Je documente ici mes projets en géomatique — Story Maps, SIG, CAO et cartographie web — et les problèmes que je rencontre en les construisant.",
-    "blurb": "Carnet de géomatique : SIG, CAO et cartographie web. J'y documente mes projets et ce que j'apprends en les construisant."
+    "eyebrow": "Andrés Lozada — géomaticien à Québec",
+    "collectionLabel": "Projets — faites glisser, ou utilisez les flèches du clavier",
+    "byline": "Portfolio — Andrés Lozada",
+    "blurb": "Géomaticien à Québec — analyse spatiale, cartographie web et photogrammétrie. Mes projets, filtrables par type."
   },
   "carousel": {
     "label": "Travaux en vedette",
@@ -44,7 +47,7 @@
     },
     "readingTime": "{minutes} min de lecture",
     "toolsUsed": "Outils",
-    "backToList": "Retour au carnet",
+    "backToList": "Retour aux projets",
     "empty": "Aucune entrée publiée pour l'instant.",
     "noResults": "Aucune entrée dans cette famille pour le moment.",
     "shareOnLinkedin": "Partager sur LinkedIn",
@@ -67,39 +70,89 @@
   },
   "about": {
     "metaTitle": "À propos",
-    "metaDescription": "Qui je suis, ce sur quoi je travaille en géomatique et les outils que j'utilise au quotidien.",
+    "metaDescription": "Andrés Lozada, géomaticien à Québec et Ph.D. en sciences géographiques : projets géospatiaux, analyse de données et rédaction scientifique, avec rigueur technique.",
     "heading": "À propos",
-    "role": "Géomaticien — SIG, CAO et cartographie",
-    "bio1": "Je travaille à l'intersection de la géomatique et du dessin technique. Concrètement : je passe mes journées à transformer des données territoriales — levés, imagerie, bases municipales, plans CAO — en quelque chose qui se lit et sur quoi on peut décider.",
-    "bio2": "Ce qui m'intéresse le plus, c'est l'endroit où les deux chaînes se rencontrent. La CAO décrit un dessin, le SIG décrit un territoire ; les faire dialoguer demande de reconstruire du sens, pas seulement de convertir des fichiers. C'est le sujet qui revient le plus souvent dans ce carnet.",
-    "bio3": "Je vis au Québec et je travaille en français comme en anglais.",
-    "linkedinCta": "Mon parcours sur LinkedIn",
-    "sections": {
-      "toolbox": "Ma boîte à outils",
-      "languages": "Langues",
-      "elsewhere": "Ailleurs"
+    "role": "Spécialiste en géomatique",
+    "headline": "Bonjour, je suis Andrés.",
+    "subline": "Géomatique, analyse de données et recherche appliquée au territoire.",
+    "lede": "Passionné par la compréhension du territoire, j'allie rigueur technique et démarche scientifique pour éclairer les décisions qui le façonnent.",
+    "story": "Mon travail couvre toute la chaîne : de l'acquisition géospatiale à l'analyse spatiale, des bases de données aux applications web, de l'enquête de terrain à la rédaction scientifique. Ce qui relie tout cela : poser les bonnes questions et produire des résultats (une carte, un tableau de bord, un rapport) que décideurs, équipes techniques et citoyens peuvent s'approprier. Ingénieur de formation et Ph.D. en sciences géographiques de l'Université Laval, je cherche toujours le même équilibre : des données solides, une méthode claire et un résultat utile.",
+    "photoAlt": "Portrait d'Andrés Lozada",
+    "photoPending": "Photo à venir",
+    "galleryLabel": "Quelques moments sur le terrain, en conférence et ailleurs",
+    "skillsHeading": "Ce que j'apporte à une équipe",
+    "skillsIntro": "Quel que soit le domaine : environnement, transport, aménagement, infrastructures ou recherche.",
+    "skills": {
+      "data": {
+        "title": "Des données fiables, dès la source",
+        "text": "J'acquiers, je contrôle et je documente les données géospatiales pour que chacun puisse s'y fier.",
+        "tags": [
+          "Acquisition",
+          "Contrôle de qualité",
+          "Systèmes de référence",
+          "Métadonnées"
+        ]
+      },
+      "analysis": {
+        "title": "Analyser l'espace pour répondre à une vraie question",
+        "text": "Je traduis une question de planification, d'affaires ou de recherche en analyse spatiale reproductible, et je dis clairement ce qu'elle permet de conclure.",
+        "tags": [
+          "Analyse spatiale",
+          "Statistique",
+          "Modélisation",
+          "Esprit critique"
+        ]
+      },
+      "automation": {
+        "title": "Automatiser et structurer l'information",
+        "text": "Je conçois des bases de données spatiales et des chaînes de traitement automatisées qui font gagner du temps et réduisent les erreurs.",
+        "tags": [
+          "Python",
+          "SQL / PostGIS",
+          "ETL",
+          "API"
+        ]
+      },
+      "communication": {
+        "title": "Rendre l'information claire pour tous",
+        "text": "Carte, tableau de bord, application web ou rapport : je choisis le bon format pour que chacun saisisse l'essentiel rapidement.",
+        "tags": [
+          "Cartographie web",
+          "Visualisation",
+          "Rédaction",
+          "Vulgarisation"
+        ]
+      },
+      "bridge": {
+        "title": "Faire le pont entre les gens et la technique",
+        "text": "Je travaille avec des experts, des décideurs et des citoyens : comprendre le besoin, l'intégrer à la solution, rendre des comptes.",
+        "tags": [
+          "Concertation",
+          "Gestion de projet",
+          "Interdisciplinarité",
+          "Trilingue"
+        ]
+      },
+      "learning": {
+        "title": "Apprendre vite, intégrer l'IA avec discernement",
+        "text": "Je m'approprie rapidement de nouveaux outils, y compris l'IA, en gardant la validation et le jugement au centre.",
+        "tags": [
+          "GeoAI",
+          "Apprentissage continu",
+          "Validation",
+          "Adaptabilité"
+        ]
+      }
     },
-    "toolboxNote": "Les outils avec lesquels je travaille le plus souvent.",
-    "toolGroups": {
-      "gis": "SIG et analyse spatiale",
-      "cad": "CAO et topographie",
-      "dev": "Développement et données",
-      "web": "Cartographie web"
-    },
-    "languageLevels": {
-      "french": "Français",
-      "frenchLevel": "Courant — langue de travail",
-      "english": "Anglais",
-      "englishLevel": "Courant — langue de travail",
-      "spanish": "Espagnol",
-      "spanishLevel": "Langue maternelle"
-    },
-    "writeMe": "Pour me joindre, écrivez-moi :"
+    "toolboxHeading": "Boîte à outils",
+    "linkedinCta": "Mon parcours complet sur LinkedIn"
   },
   "footer": {
-    "tagline": "Carnet de géomatique, de CAO et de cartographie.",
+    "kicker": "Contact",
+    "role": "Je transforme les données du territoire en cartes qui aident à décider.",
+    "emailLabel": "Courriel",
+    "linksLabel": "Andrés Lozada en ligne",
     "navHeading": "Navigation",
-    "connectHeading": "Ailleurs",
     "rights": "Tous droits réservés.",
     "builtWith": "Conçu avec Next.js et déployé sur Vercel."
   },

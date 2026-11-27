@@ -6,7 +6,7 @@ category: "lab"
 tools: ["QGIS", "Python", "MapLibre GL JS", "GeoJSON"]
 storyMapUrl: null
 lab: "lac-saint-charles"
-cover: null
+cover: "/covers/lac-saint-charles-v1.webp"
 # La page se réduit à la carte : ni titre, ni texte, ni navigation.
 # À retirer quand l'article sera écrit.
 labOnly: true

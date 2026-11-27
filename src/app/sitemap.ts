@@ -6,7 +6,6 @@ import { getEntriesByLocale } from "@/lib/content";
 /** Pages fixes du site (chemin sans préfixe de langue). */
 const STATIC_PATHS = [
   { path: "", priority: 1.0 },
-  { path: "/blog", priority: 0.9 },
   { path: "/about", priority: 0.7 },
 ];
 

@@ -5,6 +5,8 @@ date: "2026-06-22"
 category: "storymap"
 tools: ["ArcGIS StoryMaps", "ArcGIS Pro", "DEM"]
 storyMapUrl: null
+# Entrée modèle, pas un projet réel : masquée du portfolio.
+draft: true
 ---
 
 > ⚠️ **Template entry.** It shows how a Story Map project looks in this

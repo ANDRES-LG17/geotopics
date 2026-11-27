@@ -44,7 +44,19 @@ import sharp from "sharp";
 
 const SOURCE = path.join(process.cwd(), "assets", "scene-source.png");
 const OUT_DIR = path.join(process.cwd(), "public", "topo");
-const BASENAME = "scene-v2";
+/**
+ * Nom de sortie et fondu, réglables pour produire une variante sans toucher
+ * à `scene-v2` :
+ *
+ *     BASENAME=scene-v3 FADE_FROM=0.85 node scripts/build-topo-scene.mjs
+ *
+ * `scene-v3` sert à la collection des projets : le dessin reste plein
+ * derrière les vignettes et ne s'éteint que sur les 15 % du bas, pour que la
+ * vidéo de transition (le même dessin qui prend vie) s'y superpose au même
+ * cadrage.
+ */
+const BASENAME = process.env.BASENAME || "scene-v2";
+const FADE_FROM = process.env.FADE_FROM ? Number(process.env.FADE_FROM) : null;
 
 /** Encre du site. Le dessin source est en gris neutre ; on le reteint. */
 const INK = [0x0e, 0x1a, 0x15];
@@ -74,6 +86,7 @@ const WEBP_Q = Number(process.env.WEBP_Q) || 45;
 
 /** Profil du fondu : opaque en haut, éteint en bas, coude à 55 %. */
 function fadeAt(v) {
+  if (FADE_FROM !== null) return v < FADE_FROM ? 1 : 1 - (v - FADE_FROM) / (1 - FADE_FROM);
   return v < 0.55 ? 1 - 0.45 * (v / 0.55) : 0.55 * (1 - (v - 0.55) / 0.45);
 }
 

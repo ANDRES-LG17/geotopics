@@ -6,6 +6,7 @@ import Container from "@/components/Container";
 import StoryMapEmbed from "@/components/StoryMapEmbed";
 import LabEmbed from "@/components/LabEmbed";
 import ShareOnLinkedIn from "@/components/ShareOnLinkedIn";
+import VeilReveal from "@/components/VeilReveal";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { getEntry, getAllEntryParams } from "@/lib/content";
 import { formatDate } from "@/lib/entries";
@@ -63,12 +64,13 @@ export default async function EntryPage({ params }: Props) {
   // description quand on le colle dans LinkedIn ou une messagerie.
   if (entry.labOnly && entry.lab) {
     return (
-      // `fixed inset-0` sort du flux : la page ne défile plus, la carte tient
-      // exactement dans la fenêtre. `z-50` la pose par-dessus l'en-tête et le
-      // pied de page du carnet, qui viennent du layout de `[locale]` et ne
-      // peuvent pas être retirés depuis une page.
-      <div className="fixed inset-0 z-50 bg-surface">
+      // `fixed` sort du flux : la page ne défile plus, la carte tient
+      // exactement dans la fenêtre. Elle commence SOUS l'en-tête (h-16,
+      // z-40) : le logo ramène à l'accueil, le menu mène aux projets et à
+      // « À propos », la langue se change. Le pied de page, lui, reste caché.
+      <div className="fixed inset-x-0 top-16 bottom-0 z-30 bg-surface">
         <ArticleJsonLd entry={entry} locale={locale} />
+        <VeilReveal />
         <LabEmbed
           labId={entry.lab}
           title={entry.title}
@@ -82,10 +84,11 @@ export default async function EntryPage({ params }: Props) {
   return (
     <Container className="py-16 sm:py-20">
       <ArticleJsonLd entry={entry} locale={locale} />
+      <VeilReveal />
 
       <article className="mx-auto max-w-2xl">
         <Link
-          href="/blog"
+          href={{ pathname: "/", hash: "projets" }}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-brand"
         >
           <span aria-hidden="true">←</span>

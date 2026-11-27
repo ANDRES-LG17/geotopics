@@ -7,10 +7,9 @@ import Container from "./Container";
 import Logo from "./Logo";
 import LocaleSwitcher from "./LocaleSwitcher";
 
-/** Navigation principale. Trois entrées : c'est un carnet, pas un site vitrine. */
+/** Navigation principale. Deux entrées : les projets (l'accueil) et le parcours. */
 const NAV = [
-  { href: "/", key: "home" },
-  { href: "/blog", key: "blog" },
+  { href: "/", key: "blog" },
   { href: "/about", key: "about" },
 ] as const;
 
@@ -33,7 +32,10 @@ export default function Header() {
   }, [open]);
 
   function isActive(href: string) {
-    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+    // Les pages de projet vivent encore sous `/blog/…` : elles relèvent de
+    // l'entrée « Projets ».
+    if (href === "/") return pathname === "/" || pathname.startsWith("/blog");
+    return pathname.startsWith(href);
   }
 
   return (

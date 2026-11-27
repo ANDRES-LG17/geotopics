@@ -6,7 +6,7 @@ category: "lab"
 tools: ["Python", "NetworkX", "GeoPandas", "GDAL", "QGIS", "MapLibre GL JS", "OpenStreetMap"]
 storyMapUrl: null
 lab: "velo-quebec-levis"
-cover: null
+cover: "/covers/velo-quebec-levis-v1.webp"
 # La page se réduit à la carte : ni titre, ni texte, ni navigation.
 # Le texte attend dans geodata/04-velo-quebec-levis/40-livrables/.
 # À retirer quand la carte sera approuvée et l'article réintégré.

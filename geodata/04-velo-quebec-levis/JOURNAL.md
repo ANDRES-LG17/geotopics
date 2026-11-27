@@ -1126,6 +1126,34 @@ d'abord, jugé trop lent), avec un élan
 niveau). Maj n'accélère pas le zoom : elle sert à taper « + » sur bien des
 claviers. Même boucle que les flèches : déplacer et zoomer en même temps.
 
+### Chiffres pour la publication LinkedIn (26 octobre 2026)
+
+Thèse retenue avec l'auteur : la ville des 15 minutes, dans une ville
+nordique, se planifie pour quatre saisons. Calcul avec le moteur du lab
+(graphe v4, lieux v2, tronçons v3), départ = nœud le plus proche du point,
+hiver = vitesses × 0,79 (comme dans le lab : l'entretien ne restreint pas
+encore la tache). Lieux = OpenStreetMap, quatre fonctions.
+
+| Quartier (point) | Lieux ≤ 15 min été → hiver | Zone 15 min | Lieu le plus proche l'hiver | Piste déneigée la plus proche |
+|---|---|---|---|---|
+| Vieux-Limoilou (3e Av. / 8e Rue) | 384 → 320 (−17 %) | 33,7 → 25,0 km² (−26 %) | 0,8–1,2 min | 0,8 min |
+| Saint-Jean-Baptiste | 372 → 311 (−16 %) | −32 % | ≤ 1,3 min | 3,0 min |
+| Montcalm | 386 → 313 (−19 %) | −30 % | ≤ 1,0 min | 2,2 min |
+| Saint-Roch | 387 → 314 (−19 %) | −31 % | ≤ 0,6 min | 1,2 min |
+| Saint-Sauveur | 391 → 304 (−22 %) | −29 % | ≤ 2,2 min | 0,6 min |
+| Lebourgneuf | 114 → 58 (−49 %) | −40 % | 5,5–8,5 min | 8,2 min |
+| Val-Bélair | 68 → 41 (−40 %) | −30 % | ≤ 1,8 min | aucune en 15 min |
+| Charlesbourg (Trait-Carré) | 204 → 124 (−39 %) | −33 % | ≤ 5,2 min | 1,3 min |
+| Beauport (Courville) | 92 → 67 (−27 %) | −30 % | ≤ 4,2 min | 3,9 min |
+| Lac-Saint-Charles | 29 → 18 (−38 %) | −40 % | 3,8–6,8 min | aucune en 15 min |
+| Saint-Émile | 51 → 36 (−29 %) | −36 % | ≤ 8,7 min | 10,6 min |
+
+Lecture : dans les quartiers denses, la proximité tient l'hiver (le lieu le
+plus proche reste à 1–2 min) ; ce que l'hiver retire, c'est le CHOIX (≈ 1
+lieu sur 5). En périphérie, la perte double (jusqu'à la moitié des lieux à
+Lebourgneuf) et la piste déneigée est loin ou absente. Limite : un point par
+quartier ; résultat d'un modèle, à présenter comme tel.
+
 **À vérifier** — conditions d'utilisation de Google pour du contenu généré
 publié sur un site professionnel.
 

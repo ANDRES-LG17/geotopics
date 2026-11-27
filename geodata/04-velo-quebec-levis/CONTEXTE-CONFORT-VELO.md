@@ -17,7 +17,23 @@ chiffres et courtes citations seulement.
 | ART1 | « Québec, "ville de l'auto", se promène de plus en plus sur deux roues » | Sébastien Tanguay (à Québec) | 13 octobre 2026 | Vélo Québec, rapport publié le mardi 13 octobre 2026 (données 2025) ; Ville de Québec (àVélo) ; ARTM (Montréal) |
 | ART2 | « La Ville de Québec veut se doter de 14 corridors de vélo sécuritaires d'ici dix ans » | Isabelle Porter (à Québec) | 6 février 2024 | Ville de Québec, point de presse du maire Bruno Marchand |
 
-Média : non indiqué dans les fichiers reçus — à confirmer.
+Média : ART1 = **Le Devoir** (vérifié le 26 octobre 2026 :
+<https://www.ledevoir.com/actualites/transports-urbanisme/1016594/quebec-ville-auto-promene-plus-plus-deux-roues>).
+
+**Chiffres d'hiver vérifiés** (26 octobre 2026) — le rapport de Vélo Québec
+sur la ville de Québec (13 octobre 2026, volet de *L'état du vélo au Québec
+2025*) est repris, avec les mêmes chiffres, par trois médias :
+- Le Devoir (ci-dessus) ;
+- Le Soleil, « Trois fois plus de cyclistes en hiver à Québec en cinq ans »,
+  <https://www.lesoleil.com/actualites/actualites-locales/la-capitale/2026/10/13/trois-fois-plus-de-cyclistes-en-hiver-a-quebec-en-cinq-ans-TQASZULY2BBAXGSGB4ISVQNQRY/> ;
+- Radio-Canada, « Le cyclisme hivernal en pleine croissance à Québec, selon
+  un rapport », <https://ici.radio-canada.ca/nouvelle/2291792/velo-hiver-popularite-quebec>
+  — précise que 136 km ≈ 35 % du réseau cyclable de la Ville.
+
+Nuance : 6 000 → 19 000 sont des personnes qui DÉCLARENT rouler l'hiver
+(sondage), pas des déplacements comptés. Le rapport lui-même (PDF propre à
+la ville) n'a pas été trouvé en ligne ; le rapport provincial est
+<https://www.velo.qc.ca/wp-content/uploads/2026/04/rapport-etat-du-velo-2025.pdf>.
 
 ---
 

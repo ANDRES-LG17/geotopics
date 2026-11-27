@@ -15,15 +15,15 @@ export const siteConfig = {
    */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://geotopics.vercel.app",
 
-  email: "inczoand@gmail.com",
+  email: "anlog3@ulaval.ca",
 
   /**
    * LinkedIn tient lieu de CV : c'est le profil professionnel canonique,
    * tenu à jour à un seul endroit. Aucun PDF n'est hébergé sur ce site.
    */
   social: {
-    // TODO : remplacez par vos vraies URL (ou mettez `null` pour masquer le lien).
-    linkedin: "https://www.linkedin.com/in/andres-lozada/",
+    // `null` masque le lien.
+    linkedin: "https://www.linkedin.com/in/andreslozadag/",
     github: "https://github.com/ANDRES-LG17" as string | null,
     arcgis: null as string | null,
   },

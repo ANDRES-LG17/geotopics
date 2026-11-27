@@ -46,7 +46,9 @@ export default function EntryFilters({
   const active = selected.length > 0 || search.length > 0;
 
   return (
-    <form method="get" data-filters className="mt-8">
+    // `action="#projets"` : un formulaire GET garde l'ancre de son action, donc
+    // la page filtrée s'ouvre sur la liste et non sur l'ouverture de l'accueil.
+    <form method="get" action="#projets" data-filters className="mt-8">
       <fieldset>
         <legend className="sr-only">{tf("legend")}</legend>
 
@@ -55,7 +57,7 @@ export default function EntryFilters({
               l'absence de filtre, pas un filtre de plus. Le décrire comme une
               case cochable laisserait croire qu'on peut la combiner. */}
           <Link
-            href="/blog"
+            href={{ pathname: "/", hash: "projets" }}
             aria-current={active ? undefined : "page"}
             className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
               active
@@ -129,7 +131,7 @@ export default function EntryFilters({
 
           {active && (
             <Link
-              href="/blog"
+              href={{ pathname: "/", hash: "projets" }}
               className="text-sm font-semibold text-fg-muted underline-offset-4 hover:text-brand hover:underline"
             >
               {tf("clear")}

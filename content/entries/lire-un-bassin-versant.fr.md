@@ -6,6 +6,8 @@ category: "storymap"
 tools: ["ArcGIS StoryMaps", "ArcGIS Pro", "MNT"]
 storyMapUrl: null
 cover: null
+# Entrée modèle, pas un projet réel : masquée du portfolio.
+draft: true
 ---
 
 > ⚠️ **Entrée modèle.** Elle montre comment se présente un projet Story Map dans
