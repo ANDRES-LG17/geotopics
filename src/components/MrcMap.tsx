@@ -631,8 +631,51 @@ function Panneau({
   const x = (an: number) => 14 + ((an - 2016) / 10) * 400;
   const variation = p.pop2016 ? (100 * (p.pop2026 - p.pop2016)) / p.pop2016 : 0;
 
+  // Défilement lent à l'ouverture, pour montrer qu'il y a une suite plus bas.
+  // Le moindre geste (molette, toucher, clic, clavier, barre de défilement)
+  // l'arrête net et rend la main. Rien si « animations réduites ».
+  const panneauRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = panneauRef.current;
+    if (!el || reduit) return;
+    const VITESSE = 28; // px par seconde
+    const GESTES = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    let pos = el.scrollTop;
+    let raf = 0;
+    let depart = 0;
+    let avant = 0;
+    let fini = false;
+    const arreter = () => {
+      if (fini) return;
+      fini = true;
+      cancelAnimationFrame(raf);
+      clearTimeout(depart);
+      for (const t of GESTES) el.removeEventListener(t, arreter);
+    };
+    const pas = (t: number) => {
+      if (fini) return;
+      // L'utilisateur a bougé la barre lui-même : on s'efface.
+      if (Math.abs(el.scrollTop - Math.round(pos)) > 2) return arreter();
+      pos += (avant ? Math.min(t - avant, 50) : 0) * (VITESSE / 1000);
+      avant = t;
+      const bas = el.scrollHeight - el.clientHeight;
+      if (pos >= bas) {
+        el.scrollTop = bas;
+        return arreter();
+      }
+      el.scrollTop = pos;
+      raf = requestAnimationFrame(pas);
+    };
+    for (const t of GESTES) el.addEventListener(t, arreter, { passive: true });
+    depart = window.setTimeout(() => {
+      pos = el.scrollTop;
+      raf = requestAnimationFrame(pas);
+    }, 1400);
+    return arreter;
+  }, [reduit]);
+
   return (
-    <aside className="mrc-panneau" aria-label={p.nom}>
+    <aside ref={panneauRef} className="mrc-panneau" aria-label={p.nom}>
       <div className="scene hero">
         <img className="zoom" src={cfg.header.image} alt={cfg.header.alt[lang]} />
       </div>
