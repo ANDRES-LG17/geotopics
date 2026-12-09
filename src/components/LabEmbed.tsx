@@ -41,6 +41,14 @@ const ModesMap = dynamic(() => import("./ModesMap"), {
   ),
 });
 
+/** Le lab « Québec des MRC » a aussi sa propre carte. */
+const MrcMap = dynamic(() => import("./MrcMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="topo-pattern-on-dark h-full min-h-[420px] w-full animate-pulse rounded-xl border border-line bg-[#08150f]" />
+  ),
+});
+
 export default function LabEmbed({
   labId,
   title,
@@ -71,7 +79,9 @@ export default function LabEmbed({
           : "m-0 h-[70vh] min-h-[420px] sm:h-[78vh]"
       }
     >
-      {lab.modes ? (
+      {lab.mrc ? (
+        <MrcMap lab={lab} label={title} errorLabel={t("labError")} locale={locale} fill />
+      ) : lab.modes ? (
         <ModesMap lab={lab} label={title} errorLabel={t("labError")} locale={locale} fill />
       ) : (
         <LabMap

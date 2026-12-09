@@ -519,9 +519,78 @@ export type LabTravelMode = {
   media?: { summer: LabSeasonMedia; winter: LabSeasonMedia; winterRate: number };
 };
 
+/** Un thème du lab « Québec des MRC » : un bouton, une coloration, un chapitre du panneau. */
+export type LabMrcTheme = {
+  id: "sante" | "logement" | "emploi";
+  label: Bilingual;
+  /** Phrase qui suit le grand chiffre, ex. « de la population vit à… ». */
+  what: Bilingual;
+  /** Couleur du thème (titre du chapitre, bouton actif). */
+  color: string;
+  /**
+   * Rampe de la carte, une teinte par thème : tiers `faible`, `milieu`,
+   * `eleve`. Plus foncé = valeur plus élevée — sans jugement sur la MRC.
+   */
+  ramp: [string, string, string];
+  /** La mesure, en une ligne, au-dessus de la légende. */
+  question: Bilingual;
+  /** Scène animée du chapitre. */
+  media: LabSeasonMedia;
+};
+
+/**
+ * Lab « Le Québec des MRC » : 104 MRC et territoires équivalents colorés par
+ * tiers de rang, un panneau par MRC au clic. Présent = `MrcMap` remplace
+ * `LabMap`. Les champs attendus dans les données : voir
+ * `scripts/analysis/mrc-quebec-04-export.py`.
+ */
+export type LabMrcConfig = {
+  /** Les 104 MRC (GeoJSON, avec un membre `metadata`). */
+  url: string;
+  /** Municipalités d'une MRC, chargées au clic : `{code}` = code de la MRC. */
+  municipalities: string;
+  /** Urgences (points), dessinées au thème Santé. */
+  hospitals: string;
+  /** Contour extérieur de la province (fusion des MRC), en trait fin. */
+  outline?: { url: string; color: string };
+  /** Deux cadrages `[ouest, sud, est, nord]` : à l'ouverture, et tout le territoire. */
+  inhabited: [number, number, number, number];
+  all: [number, number, number, number];
+  themes: LabMrcTheme[];
+  /** Couleur des territoires non classés, sous leurs hachures. */
+  unranked: string;
+  /**
+   * Fond : un style OpenMapTiles recoloré avec la palette du panneau ; relief
+   * ombré (tuiles d'élévation Terrarium) en option, sous l'eau.
+   */
+  basemap: {
+    url: string;
+    /** Crédit en plus de celui du style (ex. le relief). */
+    attribution?: Bilingual;
+    tint: {
+      land: string;
+      water: string;
+      river: string;
+      wood: string;
+      urban: string;
+      road: string;
+      minorRoad: string;
+      border: string;
+      text: string;
+      waterText: string;
+      halo: string;
+    };
+    relief?: { tiles: string; shadow: string; highlight: string; accent: string; exaggeration: number };
+  };
+  header: { image: string; alt: Bilingual };
+  hint: Bilingual;
+};
+
 export type LabDefinition = {
   /** Identifiant stable, repris dans le champ `lab` d'une entrée. */
   id: string;
+  /** Lab « Le Québec des MRC ». Présent = `MrcMap` remplace `LabMap`. */
+  mrc?: LabMrcConfig;
   /**
    * Lab « trois modes » : trois taches de 15 min superposées (à pied, à vélo,
    * en auto), une carte par mode sous la carte. Présent = `ModesMap` remplace
