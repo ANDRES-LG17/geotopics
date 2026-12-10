@@ -176,11 +176,14 @@ export async function record(story, { format, lang, base, dir }) {
     const t = state.f / FPS;
     // Caméra.
     if (state.camTween) {
-      const { from, to, f0, n } = state.camTween;
+      const { from, to, f0, n, arc } = state.camTween;
       const k = ease(Math.min(1, (state.f - f0) / n));
-      await page.evaluate((c) => window.__geoVideo.map.jumpTo(c), {
+      // Entre accolades : `jumpTo` rend la carte, que Playwright sérialiserait
+      // vers Node à chaque image (1 à 2 s perdues).
+      await page.evaluate((c) => { window.__geoVideo.map.jumpTo(c); }, {
         center: [lerp(from.center[0], to.center[0], k), lerp(from.center[1], to.center[1], k)],
-        zoom: lerp(from.zoom, to.zoom, k),
+        // `arc` : la caméra prend de la hauteur à mi-course (vol long).
+        zoom: lerp(from.zoom, to.zoom, k) - arc * Math.sin(Math.PI * k),
         bearing: lerp(from.bearing, to.bearing ?? from.bearing, k),
         pitch: lerp(from.pitch, to.pitch ?? from.pitch, k),
       });
@@ -218,11 +221,16 @@ export async function record(story, { format, lang, base, dir }) {
     }
     // L'horloge avance d'une image ; les vidéos du panneau suivent.
     await page.clock.runFor(1000 / FPS);
-    await page.evaluate(async (t) => {
+    // Garde-fou en temps RÉEL (côté Node) : dans la page, le `setTimeout` de
+    // secours suit l'horloge simulée, donc ne part jamais. Une vidéo qui ne
+    // rend pas son « seeked » (pas encore chargée) bloquait tout l'enregistrement.
+    const calage = page.evaluate(async (t) => {
       const vids = [...document.querySelectorAll("video")];
       await Promise.all(vids.map((v) => new Promise((ok) => {
         v.pause();
         if (!v.duration || !isFinite(v.duration)) return ok();
+        // Un calage encore en cours (vidéo qui charge) : on ne l'attend pas.
+        if (v.seeking) return ok();
         const cible = (t * (v.playbackRate || 1)) % v.duration;
         if (Math.abs(v.currentTime - cible) < 0.004) return ok();
         const fin = () => { v.removeEventListener("seeked", fin); ok(); };
@@ -231,6 +239,8 @@ export async function record(story, { format, lang, base, dir }) {
         setTimeout(fin, 400);
       })));
     }, t);
+    const cale = await Promise.race([calage.then(() => true), new Promise((ok) => setTimeout(() => ok(false), 3000))]);
+    if (!cale) console.warn(`  (vidéo non calée à ${t.toFixed(2)} s : on continue)`);
     // Recadrage de montage.
     if (state.cropTween) {
       const { from, to, f0, n } = state.cropTween;
@@ -257,9 +267,9 @@ export async function record(story, { format, lang, base, dir }) {
       await fn?.();
       await page.clock.runFor(1500);
     },
-    jump: (c) => page.evaluate((c) => window.__geoVideo.map.jumpTo(c), c),
-    async camera(to, sec) {
-      state.camTween = { from: await camNow(), to, f0: state.f, n: Math.max(1, Math.round(sec * FPS)) };
+    jump: (c) => page.evaluate((c) => { window.__geoVideo.map.jumpTo(c); }, c),
+    async camera(to, sec, { arc = 0 } = {}) {
+      state.camTween = { from: await camNow(), to, f0: state.f, n: Math.max(1, Math.round(sec * FPS)), arc };
     },
     /** Pose le curseur sur un point (sans déplacement). */
     async at(lonlat) {
@@ -278,18 +288,29 @@ export async function record(story, { format, lang, base, dir }) {
       await page.mouse.click(p.x, p.y);
       state.ripple = state.f;
     },
+    /** Retire le curseur de l'image (il ne réapparaît qu'au prochain `at`). */
+    async hideCursor() {
+      state.cursor = null;
+      state.cursorTween = null;
+      await page.evaluate(() => { document.getElementById("__curseur").style.display = "none"; });
+    },
     key: (k) => page.keyboard.press(k),
     select: (sel, value) => page.selectOption(sel, value),
     async zoom(target, sec = 0.7, pad) {
       state.cropTween = { from: { ...state.crop }, to: await cropOf(target, pad), f0: state.f, n: Math.max(1, Math.round(sec * FPS)) };
     },
-    /** Titre : `style` hook | lower | end ; durée en secondes. */
+    /**
+     * Titre : `style` hook | lower | end | apple ; durée en secondes.
+     * `apple` : grand texte sans carte sur un voile crème, mots révélés un à
+     * un ; `extra.color` teinte le surtitre.
+     */
     caption(style, title, sub, sec, extra = {}) {
       state.captions.push({
         style,
         title: v.t(title),
         sub: sub ? v.t(sub) : null,
         kicker: extra.kicker ? v.t(extra.kicker) : null,
+        color: extra.color ?? null,
         url: extra.url ?? null,
         // « top » : le titre en haut de l'image (quand le bas porte le propos).
         pos: extra.pos ?? null,
@@ -334,13 +355,40 @@ html,body{margin:0;width:${w}px;height:${h}px;background:transparent;overflow:hi
 .end .t{font-size:calc(84*var(--u));font-weight:700;letter-spacing:-.025em;line-height:1.02;margin-top:calc(24*var(--u))}
 .end .u{margin-top:calc(44*var(--u));font-size:calc(46*var(--u));font-weight:600;color:#fff;background:var(--encre);padding:calc(18*var(--u)) calc(36*var(--u));border-radius:calc(999*var(--u))}
 .end .s{margin-top:calc(40*var(--u));font-size:calc(32*var(--u));font-weight:500;color:var(--gris)}
+.apple{left:0;right:0;bottom:0;transform:none;width:100%;box-sizing:border-box;padding:calc(220*var(--u)) calc(70*var(--u)) calc(90*var(--u));background:linear-gradient(180deg,rgba(244,238,227,0),rgba(244,238,227,.93) 45%)}
+.apple .k{font-size:calc(30*var(--u));font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:calc(12*var(--u))}
+.apple .t{font-size:calc(92*var(--u));font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.apple .t sup{font-size:.42em;vertical-align:.85em;letter-spacing:0;margin-left:.03em}
+.apple .s{font-size:calc(36*var(--u));font-weight:500;color:#4a5a52;margin-top:calc(18*var(--u));line-height:1.28}
+.apple .w{display:inline-block;white-space:pre}
 </style></head><body><div id="r"></div>
 <script>
+// Révélation d'un mot : opacité et montée, selon l'âge du titre (s).
+const reveal = (age, delai) => {
+  const x = Math.max(0, Math.min(1, (age - delai) / 0.4));
+  const k = 1 - Math.pow(1 - x, 3);
+  return 'opacity:' + k.toFixed(3) + ';transform:translateY(' + ((1 - k) * 0.35).toFixed(3) + 'em)';
+};
+const mots = (html, age, d0, pas) => {
+  let i = 0;
+  return html.split(/(<br>)/).map((l) => l === "<br>" ? l :
+    l.split(" ").map((m) => '<span class="w" style="' + reveal(age, d0 + pas * i++) + '">' + m + '</span>').join(" ")).join("");
+};
 window.render = (list) => {
   const r = document.getElementById("r");
   r.innerHTML = "";
   for (const c of list) {
     const d = document.createElement("div");
+    if (c.style === "apple") {
+      const n = c.title.replace(/<br>/g, " ").split(" ").length;
+      d.className = "c apple";
+      d.style.opacity = c.o;
+      d.innerHTML = (c.kicker ? '<div class="k" style="color:' + (c.color || "var(--encre)") + ';' + reveal(c.age, 0) + '">' + c.kicker + '</div>' : "") +
+        '<div class="t">' + mots(c.title, c.age, 0.12, 0.08) + '</div>' +
+        (c.sub ? '<div class="s" style="' + reveal(c.age, 0.25 + 0.08 * n) + '">' + c.sub + '</div>' : "");
+      r.appendChild(d);
+      continue;
+    }
     d.className = "c " + c.style + (c.style === "end" ? "" : " carte") + (c.pos === "top" ? " top" : "");
     d.style.opacity = c.o;
     const dy = (1 - c.o) * 24;
@@ -376,7 +424,10 @@ export async function overlay({ dir }) {
       .map((c) => {
         const entree = c.start === 0 ? 1 : Math.min(1, (t - c.start) / FONDU);
         const sortie = Math.min(1, (c.end - t) / FONDU);
-        return { ...c, o: Math.round(ease(Math.min(entree, sortie)) * 20) / 20 };
+        // `apple` : l'âge pilote la révélation des mots ; borné une fois tout
+        // révélé (le cache d'états reste petit). Un titre à t = 0 est déjà là.
+        const age = c.style !== "apple" ? 0 : c.start === 0 ? 9 : Math.min(3, Math.round((t - c.start) * tl.fps) / tl.fps);
+        return { ...c, age, o: Math.round(ease(Math.min(entree, sortie)) * 20) / 20 };
       });
     if (!list.length) { map.push(null); continue; }
     const key = JSON.stringify(list.map(({ start, end, ...r }) => r));
@@ -408,8 +459,13 @@ export async function compose({ dir, outBase, web }) {
     while (i < files.length) {
       const k = i++;
       const c = tl.crops[k];
-      let img = sharp(path.join(dir, "frames", files[k]))
-        .extract({ left: Math.round(c.x), top: Math.round(c.y), width: Math.round(c.w), height: Math.round(c.h) })
+      const src = sharp(path.join(dir, "frames", files[k]));
+      const { width: iw, height: ih } = await src.metadata();
+      // Arrondis bornés à l'image : un recadrage collé au bord en sortait d'un pixel.
+      const width = Math.min(Math.round(c.w), iw), height = Math.min(Math.round(c.h), ih);
+      const left = Math.max(0, Math.min(iw - width, Math.round(c.x))), top = Math.max(0, Math.min(ih - height, Math.round(c.y)));
+      let img = src
+        .extract({ left, top, width, height })
         .resize(F.w, F.h, { kernel: "lanczos3" });
       if (ov[k]) img = sharp(await img.toBuffer()).composite([{ input: ov[k] }]);
       await img.jpeg({ quality: 94, chromaSubsampling: "4:4:4" }).toFile(path.join(out, files[k]));

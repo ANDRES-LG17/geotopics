@@ -9,6 +9,8 @@ Objetivo: que el público de LinkedIn (reclutadores y gente de geomática en Que
 
 Responde al usuario en **español**. Los textos del video y del post van en **francés** (preparados también en inglés).
 
+**Antes de nada, lee `scripts/video/PARAMETRES-VIDEO.md`**: parámetros técnicos, reglas de contenido y de post sacadas de la investigación, lecciones de cada video y resultados tras publicar. Actualízalo al terminar cada video. El servidor de vista previa es el del puerto 3123 (`--base http://localhost:3123`).
+
 ## Reglas que no se negocian
 
 - **Todo desde el primer segundo.** Nada de intro ni logo. El primer fotograma ya es el mapa funcionando, con un título gancho. (El primer video publicado falló porque las herramientas tardaban en aparecer.)
