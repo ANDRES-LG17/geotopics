@@ -66,14 +66,14 @@ const mrcQuebec: LabDefinition = {
         id: "sante",
         label: { fr: "Santé", en: "Health" },
         what: {
-          fr: "de la population vit à plus de 30 min de route d'une urgence",
-          en: "of the population lives more than a 30-min drive from an emergency room",
+          fr: "de la population vit à plus de 30 min de route d'un hôpital avec urgence",
+          en: "of the population lives more than a 30-min drive from a hospital with an emergency room",
         },
         color: "#a4532a",
         ramp: ["#f3d6c3", "#e09a72", "#a4532a"],
         question: {
-          fr: "Population à plus de 30 min de route d'une urgence",
-          en: "Population more than a 30-min drive from an emergency room",
+          fr: "Population à plus de 30 min de route d'un hôpital avec urgence",
+          en: "Population more than a 30-min drive from a hospital with an emergency room",
         },
         media: {
           webm: "/data/mrc-quebec-sante-v1.webm",
@@ -122,8 +122,8 @@ const mrcQuebec: LabDefinition = {
   },
 
   note: {
-    fr: "Santé : temps de route sur AQréseau+ vers la plus proche des 117 urgences au permis du MSSS (dont 2 à horaire réduit), vitesse de croisière par classe de route, sans congestion ; population au point des aires de diffusion (2021). Logement : ménages consacrant 30 % ou plus de leur revenu au logement (2021, hors réserves). Emploi : taux d'emploi des 25 à 64 ans (2021). Couleurs : tiers de valeur sur 99 MRC (plus foncé = plus élevé) ; les cinq territoires du Nord ne sont pas classés. Carte en Web Mercator : le Nord y paraît plus grand qu'il n'est.",
-    en: "Health: driving time on AQréseau+ to the nearest of the 117 emergency rooms licensed by the MSSS (2 with reduced hours), cruising speed by road class, no congestion; population at dissemination-area points (2021). Housing: households spending 30% or more of income on shelter (2021, excluding reserves). Jobs: employment rate, ages 25 to 64 (2021). Colours: value thirds over 99 RCMs (darker = higher); the five northern territories are not ranked. Web Mercator map: the North looks larger than it is.",
+    fr: "Santé : temps de route sur AQréseau+ vers le plus proche des 117 hôpitaux avec urgence au permis du MSSS (urgences des hôpitaux généraux, dont 2 à horaire réduit ; ni psychiatrie ni cliniques sans rendez-vous), vitesse de croisière par classe de route, sans congestion ; population au point des aires de diffusion (2021). Logement : ménages consacrant 30 % ou plus de leur revenu au logement (2021, hors réserves). Emploi : taux d'emploi des 25 à 64 ans (2021). Couleurs : tiers de valeur sur 99 MRC (plus foncé = plus élevé) ; les cinq territoires du Nord ne sont pas classés. Carte en Web Mercator : le Nord y paraît plus grand qu'il n'est.",
+    en: "Health: driving time on AQréseau+ to the nearest of the 117 hospitals with an emergency room licensed by the MSSS (general hospitals, 2 with reduced hours; no psychiatric units or walk-in clinics), cruising speed by road class, no congestion; population at dissemination-area points (2021). Housing: households spending 30% or more of income on shelter (2021, excluding reserves). Jobs: employment rate, ages 25 to 64 (2021). Colours: value thirds over 99 RCMs (darker = higher); the five northern territories are not ranked. Web Mercator map: the North looks larger than it is.",
   },
 };
 

@@ -1,6 +1,6 @@
 ---
 title: "Québec's RCMs: health, housing, jobs"
-description: "Interactive map of Québec's 104 RCMs and equivalent territories: access to emergency care, housing costs and employment, with each RCM's rank and profile on click."
+description: "Interactive map of Québec's 104 RCMs and equivalent territories: access to a hospital emergency room, housing costs and employment, with each RCM's rank and profile on click."
 date: "2026-12-09"
 category: "lab"
 tools: ["Python", "GeoPandas", "SciPy", "QGIS", "mapshaper", "MapLibre GL JS"]

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { MapLibreMap, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { LabDefinition, LabMrcTheme } from "@/labs/types";
@@ -423,7 +423,7 @@ export default function MrcMap({
         const u = urg[0].properties as { nom: string; horaire_reduit: boolean };
         setBulle({
           x: e.point.x, y: e.point.y, titre: u.nom,
-          ligne: u.horaire_reduit ? (lang === "fr" ? "Urgence à horaire réduit" : "Emergency room, reduced hours") : (lang === "fr" ? "Urgence" : "Emergency room"),
+          ligne: u.horaire_reduit ? (lang === "fr" ? "Hôpital avec urgence à horaire réduit" : "Hospital with an emergency room, reduced hours") : (lang === "fr" ? "Hôpital avec urgence" : "Hospital with an emergency room"),
         });
       } else if (com.length && p?.code === choisi) {
         const c = com[0];
@@ -463,6 +463,11 @@ export default function MrcMap({
       carteChargee = true;
       teindre();
       if (donneesLocales && !map.getSource("mrc")) poser(donneesLocales);
+      // Mode vidéo (`?video=1`), comme LabMap : le script d'enregistrement
+      // (`scripts/video/`) pilote la caméra par la carte elle-même.
+      if (new URLSearchParams(window.location.search).get("video") === "1") {
+        (window as unknown as { __geoVideo?: { map: MapLibreMap } }).__geoVideo = { map };
+      }
     });
     fetch(cfg.url)
       .then((r) => (r.ok ? (r.json() as Promise<Donnees>) : Promise.reject(new Error(String(r.status)))))
@@ -561,7 +566,7 @@ export default function MrcMap({
                 {theme === "sante" && (
                   <span>
                     <i className="pt" />
-                    {lang === "fr" ? "Urgence" : "Emergency room"}
+                    {lang === "fr" ? "Hôpital avec urgence" : "Hospital with an emergency room"}
                   </span>
                 )}
               </div>
@@ -676,107 +681,92 @@ function Panneau({
 
   return (
     <aside ref={panneauRef} className="mrc-panneau" aria-label={p.nom}>
-      <div className="scene hero">
+      {/* En-tête (piste D du schéma v3) : l'illustration en bandeau, qui respire. */}
+      <div className="hero">
         <img className="zoom" src={cfg.header.image} alt={cfg.header.alt[lang]} />
       </div>
-      <div className="hero-text">
+      <div className="tete">
         <button type="button" className="back" onClick={fermer}>
           ← {fr ? "Tout le Québec" : "All of Québec"}
         </button>
+        <span className="eyebrow">
+          {p.type === "TE" ? (fr ? "Territoire équivalent" : "Equivalent territory") : fr ? "MRC" : "RCM"} · {p.region}
+        </span>
         <h2>{p.nom}</h2>
         <span className="sub">
-          {p.type === "TE" ? (fr ? "Territoire équivalent · " : "Equivalent territory · ") : ""}
-          {p.region} · {fmt(p.n_municipalites, lang)} {fr ? "municipalités" : "municipalities"}
+          {fmt(p.n_municipalites, lang)} {fr ? "municipalités" : "municipalities"} · {GROUPE_LIBELLE[p.groupe]?.[lang] ?? p.groupe}
         </span>
       </div>
 
-      <div className="identity">
-        <div className="facts">
-          <div className="fact"><b>{fmt(p.pop2026, lang)}</b><span>{fr ? "habitants en 2026" : "residents in 2026"}</span></div>
-          <div className="fact"><b>{fmt(p.sup_terre_km2, lang)}</b><span>{fr ? "km² de terre" : "km² of land"}</span></div>
-          <div className="fact"><b>{fmt(p.densite, lang, p.densite < 10 ? 1 : 0)}</b><span>{fr ? "hab./km²" : "per km²"} · Québec {fmt(q.densite, lang, 1)}</span></div>
-          <div className="fact"><b>{fmt(p.part_agricole, lang)}{fr ? " %" : "%"}</b><span>{fr ? "en zone agricole" : "in the farm zone"}</span></div>
+      {/* Corps (piste C du schéma v3) : tuiles et cartes blanches. */}
+      <div className="corps">
+        <div className="tiles">
+          <div className="tile"><b>{fmt(p.pop2026, lang)}</b><span>{fr ? "habitants en 2026" : "residents in 2026"}</span></div>
+          <div className="tile"><b>{fmt(p.sup_terre_km2, lang)}</b><span>{fr ? "km² de terre" : "km² of land"}</span></div>
+          <div className="tile"><b>{fmt(p.densite, lang, p.densite < 10 ? 1 : 0)}</b><span>{fr ? "hab./km²" : "per km²"} · Québec {fmt(q.densite, lang, 1)}</span></div>
+          <div className="tile"><b>{fmt(p.part_agricole, lang)}{fr ? " %" : "%"}</b><span>{fr ? "en zone agricole" : "in the farm zone"}</span></div>
         </div>
         <div className="agebar">
           <div className="bar">
-            <span style={{ width: `${p.part_0_19}%`, background: "#9fd0ca" }} />
-            <span style={{ width: `${p.part_20_64}%`, background: "#4aa5b0" }} />
-            <span style={{ width: `${p.part_65_plus}%`, background: "#e7a27a" }} />
+            <span style={{ width: `${p.part_0_19}%`, background: "#c9d6cf" }} />
+            <span style={{ width: `${p.part_20_64}%`, background: "#8ea79b" }} />
+            <span style={{ width: `${p.part_65_plus}%`, background: "#2f4a3f" }} />
           </div>
           <small>
             {fr ? "0–19 ans" : "0–19"} {pct(p.part_0_19, lang)} · {fr ? "20–64 ans" : "20–64"} {pct(p.part_20_64, lang)} ·{" "}
             <b>{fr ? "65 ans et plus" : "65 and over"} {pct(p.part_65_plus, lang)}</b> (Québec {pct(q.part_65_plus, lang)})
           </small>
         </div>
-        <div className="meta"><span>{GROUPE_LIBELLE[p.groupe]?.[lang] ?? p.groupe}</span></div>
-      </div>
 
-      <div className="chapter-title">
-        <h3>{fr ? "Ce qui préoccupe les régions" : "What concerns the regions"}</h3>
-        <p>{fr ? "La santé, le logement, l'emploi : les mêmes trois mesures pour toutes les MRC." : "Health, housing, jobs: the same three measures for every RCM."}</p>
-      </div>
+        <div className="chapter-title">
+          <h3>{fr ? "Ce qui préoccupe les régions" : "What concerns the regions"}</h3>
+          <p>{fr ? "La santé, le logement, l'emploi : les mêmes trois mesures pour toutes les MRC." : "Health, housing, jobs: the same three measures for every RCM."}</p>
+        </div>
 
-      {cfg.themes.map((t, i) => {
-        const v = p[t.id] as number | null;
-        const r = p[`${t.id}_rang`] as number | null;
-        const cle = (p[`${t.id}_tiers`] as string) ?? "non_classe";
-        const tiers = TIERS_LIBELLE[cle] ?? TIERS_LIBELLE.non_classe;
-        const teinte = t.ramp[TIERS.indexOf(cle as (typeof TIERS)[number])];
-        const valeurs = donnees.features
-          .filter((g) => g.properties.classee && typeof g.properties[t.id] === "number")
-          .map((g) => g.properties[t.id] as number);
-        const lo = Math.min(...valeurs), hi = Math.max(...valeurs);
-        const pos = (w: number) => `${Math.max(0, Math.min(100, (100 * (w - lo)) / (hi - lo || 1)))}%`;
-        const cote = i % 2 === 0 ? "left" : "right";
-        return (
-          <div key={t.id}>
-            <div className={`chap ${cote}`}>
-              <div className={`scene s-${t.id}`}>
-                {reduit ? (
-                  <img src={t.media.poster} alt="" />
-                ) : (
-                  <video autoPlay muted loop playsInline aria-hidden="true" poster={t.media.poster}>
-                    <source src={t.media.webm} type="video/webm" />
-                    <source src={t.media.mp4} type="video/mp4" />
-                  </video>
-                )}
-              </div>
-              <div className="txt">
-                <span className="kicker" style={{ color: t.color }}>{t.label[lang]}</span>
-                <div className="big">{pct(v, lang)}</div>
-                <div className="what">{t.what[lang]}</div>
-                <div className="cmp">
-                  Québec {pct(q[t.id], lang)}
-                  {sembl && <> · {fr ? "MRC semblables" : "Similar RCMs"} {pct(sembl[t.id], lang)}</>}
-                </div>
-                {/* Pastille brève : le tiers en couleur, le rang ; la phrase complète au survol. */}
-                <span
-                  className="pill"
-                  style={{ color: t.color }}
-                  title={`${tiers[lang]}${r ? ` · ${rangPhrase(r, total, lang)}` : ""}`}
-                >
-                  {teinte && <i style={{ background: teinte }} />}
+        {cfg.themes.map((t) => {
+          const v = p[t.id] as number | null;
+          const r = p[`${t.id}_rang`] as number | null;
+          const cle = (p[`${t.id}_tiers`] as string) ?? "non_classe";
+          const tiers = TIERS_LIBELLE[cle] ?? TIERS_LIBELLE.non_classe;
+          return (
+            // `chap` : le scénario vidéo (scripts/video/storyboards) s'y repère.
+            <div key={t.id} className="card chap" style={{ "--c": t.color } as CSSProperties}>
+              <div className="h">
+                <span className="kicker">{t.label[lang]}</span>
+                {/* Rang bref ; la phrase complète au survol. */}
+                <span className="badge" title={`${tiers[lang]}${r ? ` · ${rangPhrase(r, total, lang)}` : ""}`}>
                   {r ? `${rangTexte(r, lang)} / ${total}` : tiers[lang]}
                 </span>
               </div>
+              <div className="m">
+                <div className="big">{pct(v, lang)}</div>
+                <div className="what">{t.what[lang]}</div>
+              </div>
+              {/* Jauge de rang : les trois teintes de la carte, la MRC à sa place. */}
+              <div className="jauge" aria-hidden="true">
+                {t.ramp.map((c, k) => <span key={k} style={{ background: c }} />)}
+                {r && <i style={{ left: `${(100 * (total - r)) / (total - 1)}%` }} />}
+              </div>
+              <div className="jauge-l" aria-hidden="true">
+                <span>{fr ? "valeurs faibles" : "low values"}</span>
+                <span>{fr ? "valeurs élevées" : "high values"}</span>
+              </div>
+              <div className="cmp">
+                <span>Québec <b>{pct(q[t.id], lang)}</b></span>
+                {sembl && <span>{fr ? "MRC semblables" : "Similar RCMs"} <b>{pct(sembl[t.id], lang)}</b></span>}
+              </div>
             </div>
-            <div className="strip" aria-hidden="true">
-              {valeurs.map((w, k) => <s key={k} style={{ left: pos(w) }} />)}
-              <em style={{ left: pos(q[t.id]) }} />
-              {typeof v === "number" && p.classee && <i style={{ left: pos(v) }} />}
-            </div>
-          </div>
-        );
-      })}
-      {!p.classee && (
-        <p className="nord">
-          {fr
-            ? "Territoire du Nord : chiffres affichés à titre indicatif, sans rang. Ces mesures, conçues pour le sud du Québec, y décrivent mal la réalité."
-            : "Northern territory: figures shown for reference only, without a rank. These measures, designed for southern Québec, describe the reality there poorly."}
-        </p>
-      )}
+          );
+        })}
+        {!p.classee && (
+          <p className="nord">
+            {fr
+              ? "Territoire du Nord : chiffres affichés à titre indicatif, sans rang. Ces mesures, conçues pour le sud du Québec, y décrivent mal la réalité."
+              : "Northern territory: figures shown for reference only, without a rank. These measures, designed for southern Québec, describe the reality there poorly."}
+          </p>
+        )}
 
-      <div className="curve">
+      <div className="card curve">
         <div className="curve-titre">
           {fmt(p.pop2026, lang)} {fr ? "habitants" : "residents"},{" "}
           {fr
@@ -800,6 +790,7 @@ function Panneau({
         {note && <p>{note}</p>}
         <p>{attribution}</p>
       </details>
+      </div>
     </aside>
   );
 }
@@ -825,73 +816,64 @@ const CSS = `
 
 .mrc-panneau { position: absolute; z-index: 15; right: 10px; top: 10px; bottom: 10px; width: min(480px, 45%); overflow-y: auto; overscroll-behavior: contain;
   background: #fbf7f1; border-radius: 18px; box-shadow: 0 10px 40px rgba(20,30,25,.18); color: #1d2421; }
-.mrc-panneau .scene { position: relative; }
-.mrc-panneau .hero { height: 260px; overflow: hidden; background: linear-gradient(180deg, #f8d6b3 0%, #eab08a 45%, #8fa36b 70%, #6f8a57 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
-.mrc-panneau .hero .zoom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top;
+
+/* En-tête : bandeau illustré qui respire, puis le nom sur le crème. */
+.mrc-panneau .hero { position: relative; height: 150px; overflow: hidden; background: linear-gradient(180deg, #f8d6b3 0%, #eab08a 45%, #8fa36b 70%, #6f8a57 100%); }
+.mrc-panneau .hero .zoom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
   transform-origin: 37% 50%; animation: mrc-respire 14s ease-in-out infinite alternate; will-change: transform; }
 @keyframes mrc-respire { from { transform: scale(1) translateX(0); } to { transform: scale(1.15) translateX(-2%); } }
 @media (prefers-reduced-motion: reduce) { .mrc-panneau .hero .zoom { animation: none; } }
-.mrc-panneau .hero-text { position: relative; margin-top: -92px; padding: 0 26px; z-index: 3; }
-.mrc-panneau .back { border: 0; background: none; padding: 0; font-size: 13px; font-weight: 600; color: #0e6f52; cursor: pointer; }
-.mrc-panneau h2 { margin: 6px 0 2px; font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -.02em; }
-.mrc-panneau .sub { font-size: 14px; color: #4a5a52; }
-.mrc-panneau .identity { padding: 22px 26px 6px; }
-.mrc-panneau .facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
-.mrc-panneau .fact b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
-.mrc-panneau .fact span { font-size: 11.5px; color: #6b7570; line-height: 1.25; display: block; }
-.mrc-panneau .agebar { margin-top: 16px; }
-.mrc-panneau .agebar .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 2px; }
-.mrc-panneau .agebar small { display: block; margin-top: 6px; font-size: 11.5px; color: #6b7570; }
-.mrc-panneau .meta { margin-top: 14px; font-size: 12px; color: #6b7570; }
-.mrc-panneau .chapter-title { padding: 26px 26px 4px; }
-.mrc-panneau .chapter-title h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
-.mrc-panneau .chapter-title p { margin: 4px 0 0; font-size: 13px; color: #6b7570; }
-.mrc-panneau .chap { position: relative; display: grid; grid-template-columns: 210px minmax(0,1fr); align-items: center; min-height: 210px; margin-top: 8px; }
-.mrc-panneau .chap.right { grid-template-columns: minmax(0,1fr) 210px; }
-.mrc-panneau .chap .scene { height: 210px; }
-.mrc-panneau .chap.left .scene { -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 100%); mask-image: linear-gradient(90deg, #000 60%, transparent 100%); }
-.mrc-panneau .chap.right .scene { -webkit-mask-image: linear-gradient(270deg, #000 60%, transparent 100%); mask-image: linear-gradient(270deg, #000 60%, transparent 100%); order: 2; }
-.mrc-panneau .chap .scene video, .mrc-panneau .chap .scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mrc-panneau .chap .txt { padding: 0 22px 0 12px; z-index: 2; text-align: right; }
-.mrc-panneau .chap.right .txt { padding: 0 4px 0 26px; margin-right: -28px; order: 1; text-align: left; }
-.mrc-panneau .kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.mrc-panneau .big { font-size: 46px; line-height: 1; font-weight: 900; letter-spacing: -.03em; margin: 4px 0 2px; }
-.mrc-panneau .what { font-size: 13px; color: #34413b; line-height: 1.35; }
-.mrc-panneau .cmp { font-size: 12px; color: #6b7570; margin-top: 6px; }
-.mrc-panneau .pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: .01em; cursor: help; }
-.mrc-panneau .pill i { width: 8px; height: 8px; border-radius: 999px; flex: none; }
-.mrc-panneau .strip { position: relative; height: 14px; margin: 10px 26px 0; }
-.mrc-panneau .strip::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: rgba(0,0,0,.08); border-radius: 2px; }
-.mrc-panneau .strip s { position: absolute; top: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 999px; background: rgba(14,26,21,.18); }
-.mrc-panneau .strip i { position: absolute; top: 1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 999px; background: #0e1a15; box-shadow: 0 0 0 2px #fbf7f1; }
-.mrc-panneau .strip em { position: absolute; top: 0; width: 2px; height: 14px; background: #3f9ba6; }
-.mrc-panneau .s-sante { background: linear-gradient(160deg, #f6d4bf 0%, #e9a987 50%, #c97b5e 100%); }
-.mrc-panneau .s-logement { background: linear-gradient(200deg, #dfe7ef 0%, #b9c9d8 50%, #8aa1b8 100%); }
-.mrc-panneau .s-emploi { background: linear-gradient(160deg, #e8e2c4 0%, #c8bd84 50%, #8f9a5f 100%); }
-.mrc-panneau .nord { margin: 18px 26px 0; font-size: 12px; line-height: 1.45; color: #6b7570; }
-.mrc-panneau .curve { padding: 30px 26px 8px; }
-.mrc-panneau .curve-titre { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.mrc-panneau .tete { padding: 18px 26px 4px; }
+.mrc-panneau .back { border: 0; background: none; padding: 0; font-size: 12.5px; font-weight: 500; color: #0e6f52; cursor: pointer; }
+.mrc-panneau .eyebrow { display: block; margin-top: 12px; font-size: 12px; color: #7d8682; }
+.mrc-panneau h2 { margin: 4px 0 0; font-size: 36px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+.mrc-panneau .sub { display: block; margin-top: 6px; font-size: 13px; color: #4a5a52; }
+
+/* Corps : tuiles et cartes blanches, un filet de couleur par thème. */
+.mrc-panneau .corps { padding: 14px 18px 18px; }
+.mrc-panneau .tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.mrc-panneau .tile { background: #fff; border: 1px solid rgba(14,26,21,.12); border-radius: 10px; padding: 10px 10px 9px; }
+.mrc-panneau .tile b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.mrc-panneau .tile span { display: block; margin-top: 2px; font-size: 11px; color: #7d8682; line-height: 1.25; }
+.mrc-panneau .agebar { margin: 14px 4px 0; }
+.mrc-panneau .agebar .bar { display: flex; height: 5px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.mrc-panneau .agebar small { display: block; margin-top: 6px; font-size: 11.5px; color: #7d8682; }
+.mrc-panneau .agebar small b { color: #1d2421; font-weight: 500; }
+.mrc-panneau .chapter-title { padding: 24px 4px 2px; }
+.mrc-panneau .chapter-title h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.mrc-panneau .chapter-title p { margin: 3px 0 0; font-size: 12.5px; color: #7d8682; }
+.mrc-panneau .card { position: relative; overflow: hidden; margin-top: 10px; padding: 14px 16px; background: #fff; border: 1px solid rgba(14,26,21,.12); border-radius: 12px; }
+.mrc-panneau .card.chap::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.mrc-panneau .card .h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mrc-panneau .kicker { font-size: 12px; font-weight: 600; color: var(--c); }
+.mrc-panneau .badge { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 6px; cursor: help;
+  color: var(--c); background: color-mix(in srgb, var(--c) 10%, white); }
+.mrc-panneau .card .m { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; align-items: end; margin-top: 6px; }
+.mrc-panneau .big { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mrc-panneau .what { font-size: 12.5px; color: #4a5a52; line-height: 1.35; padding-bottom: 3px; }
+.mrc-panneau .jauge { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; height: 6px; margin: 16px 7px 0; }
+.mrc-panneau .jauge span { border-radius: 3px; }
+.mrc-panneau .jauge i { position: absolute; top: -4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: #fff; border: 2.5px solid var(--c); box-sizing: border-box; }
+.mrc-panneau .jauge-l { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 9.5px; color: #9aa19d; }
+.mrc-panneau .cmp { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 11.5px; color: #7d8682; }
+.mrc-panneau .cmp b { color: #1d2421; font-weight: 500; }
+.mrc-panneau .nord { margin: 14px 4px 0; font-size: 12px; line-height: 1.45; color: #6b7570; }
+.mrc-panneau .curve { margin-top: 18px; }
+.mrc-panneau .curve-titre { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .mrc-panneau .curve svg { display: block; width: 100%; height: auto; }
 .mrc-panneau .curve small { display: block; margin-top: 4px; font-size: 11px; color: #8a8f8c; }
-.mrc-panneau .foot { padding: 8px 26px 26px; font-size: 12px; color: #6b7570; line-height: 1.45; }
+.mrc-panneau .foot { padding: 14px 4px 4px; font-size: 12px; color: #6b7570; line-height: 1.45; }
 .mrc-panneau .foot summary { cursor: pointer; font-weight: 600; }
 
-/* Téléphone : le panneau monte du bas ; chaque chapitre, la scène pleine largeur puis le texte. */
+/* Téléphone : le panneau monte du bas. */
 @media (max-width: 767px) {
   .mrc-legende.cachee-tel { display: none; }
   .mrc-panneau { left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 58%; border-radius: 18px 18px 0 0; }
-  .mrc-panneau .hero { height: 200px; }
-  .mrc-panneau .hero-text { margin-top: -80px; padding: 0 18px; }
-  .mrc-panneau h2 { font-size: 32px; }
-  .mrc-panneau .identity { padding: 18px 18px 6px; }
-  .mrc-panneau .facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .mrc-panneau .chapter-title { padding: 22px 18px 4px; }
-  .mrc-panneau .chap, .mrc-panneau .chap.right { grid-template-columns: 1fr; min-height: 0; }
-  .mrc-panneau .chap .scene { height: 180px; order: 0 !important;
-    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 60%, transparent 100%) !important; }
-  .mrc-panneau .chap .txt, .mrc-panneau .chap.right .txt { order: 1; text-align: left; padding: 0 18px; margin: -10px 0 0; }
-  .mrc-panneau .strip { margin: 10px 18px 0; }
-  .mrc-panneau .curve, .mrc-panneau .foot { padding-left: 18px; padding-right: 18px; }
+  .mrc-panneau .hero { height: 120px; }
+  .mrc-panneau .tete { padding: 14px 18px 4px; }
+  .mrc-panneau h2 { font-size: 30px; }
+  .mrc-panneau .corps { padding: 12px 12px 16px; }
+  .mrc-panneau .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .mrc-panneau .big { font-size: 34px; }
 }
 `;

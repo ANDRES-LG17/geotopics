@@ -415,14 +415,44 @@ réalité. » Le détail (réserves exclues, logement social, villages sans rout
 hôpitaux du Nord absents du permis) reste pour la note de méthode et
 l'article.
 
+## 2026-12-09 — Mise en ligne, panneau qui défile, « hôpital avec urgence »
+
+- **Ouverture centrée sur le Québec méridional** : marge haute réservée aux
+  boutons et à la légende (`margeBase`, 130 px bureau, 200 px téléphone).
+- **Publié** : commit `0fe2e34` (carte, données, scripts, notes), puis
+  `4066789` (panneau qui défile + photo de couverture du carrousel,
+  `public/covers/mrc-quebec-v1.webp`). **Crédit de la photo à confirmer** :
+  origine inconnue (Wikimedia Commons ?) ; l'église est coupée par la carte
+  verticale du carrousel (recadrer à droite si voulu).
+- **Panneau** : défilement lent automatique 1,4 s après l'ouverture
+  (28 px/s) pour montrer qu'il y a une suite ; arrêt définitif au premier
+  geste (molette, toucher, clic, clavier, barre) ; rien si « animations
+  réduites ».
+- **« Urgence » → « hôpital avec urgence »** : un ami ne comprenait pas
+  « urgence de quoi ». Ce sont les urgences des **hôpitaux généraux**
+  (CHSGS) au permis du MSSS, pas un niveau de gravité ni des soins
+  « complexes » (beaucoup de petits hôpitaux). Changé : question et texte du
+  thème, légende, infobulle des points, note de méthode (« ni psychiatrie ni
+  cliniques sans rendez-vous »), descriptions des entrées. **Pas encore
+  committé.**
+- **Vidéo LinkedIn, essai 1 (rejeté par l'auteur)** : mise en page téléphone
+  540 × 675 — l'échelle est horrible, on perd toute l'information de la
+  carte et l'esthétique travaillée. Détails et leçons dans
+  `scripts/video/PARAMETRES-VIDEO.md` (section 5).
+
 ## Prochaine séance (après le 2026-12-09)
 
-1. **Design final** de la carte et du panneau (la carte v1 fonctionne) :
+1. **Vidéo LinkedIn, essai 2** : **plein écran sur PC** (mise en page bureau),
+   voir `scripts/video/PARAMETRES-VIDEO.md`, section 6. Committer ensuite le
+   changement « hôpital avec urgence » avec le reste (l'auteur ne l'a pas
+   encore demandé).
+2. **Design final** de la carte et du panneau (la carte v1 fonctionne) :
    cadrage « Tout le Québec » trop petit, mini-carte de localisation et
    chef-lieu absents du panneau.
-2. **Emploi** : palette, puis allumage des nefs ; remplacer
-   `mrc-quebec-emploi-v1` par la version finale.
-3. En suspens : l'en-tête rural pour les MRC urbaines ; la petite croix bleue
+3. **Emploi** : palette, puis allumage des nefs ; remplacer
+   `mrc-quebec-emploi-v1` par la version finale (publiée : la nouvelle sera
+   `-v2`).
+4. En suspens : l'en-tête rural pour les MRC urbaines ; la petite croix bleue
    sur l'hôpital de la boucle Santé ; un éventuel clip de départ de
    l'ambulance ; copier dans `00-brut/ia/` les images A et C v2 (ambulance
    jaune), restées dans les téléchargements. L'ambulance et l'hôpital se lisent partout ; le
