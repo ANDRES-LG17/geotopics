@@ -586,11 +586,41 @@ export type LabMrcConfig = {
   hint: Bilingual;
 };
 
+/**
+ * Lab « Le Québec éolien en 3D » : une scène web ArcGIS (préparée dans ArcGIS
+ * Pro, hébergée sur ArcGIS Location Platform) affichée avec le SDK JavaScript
+ * d'ArcGIS, sous les panneaux du site. Présent = `EolienMap` remplace `LabMap`.
+ *
+ * La couche hébergée n'est pas publique : le SDK la lit avec la clé API
+ * `NEXT_PUBLIC_ARCGIS_API_KEY`, limitée par referrer au site et à localhost.
+ */
+export type LabEolienConfig = {
+  /** Portail de l'organisation, ex. `https://geotopics-1.maps.arcgis.com`. */
+  portalUrl: string;
+  /** Identifiant de l'élément « scène web ». */
+  webscene: string;
+  /** Service d'entités : couches 0 éoliennes, 1 parcs, 2 MRC. */
+  service: string;
+  /** Première et dernière années de mise en service. */
+  years: [number, number];
+  /** Trois époques : bornes de fin (incluses), couleur, nom. */
+  eras: Array<{ until: number; color: string; label: Bilingual }>;
+  /** Bâtiments de comparaison (hauteur en m) et leur source. */
+  references: Array<{ name: Bilingual; height: number }>;
+  referencesSource: Bilingual;
+  /** Vue d'ensemble `[ouest, sud, est, nord]`. */
+  overview: [number, number, number, number];
+  /** Bandeau du panneau : vidéo en boucle (5:2) et son affiche, montrée seule si l'on réduit les animations. */
+  header: { webm: string; mp4: string; poster: string };
+};
+
 export type LabDefinition = {
   /** Identifiant stable, repris dans le champ `lab` d'une entrée. */
   id: string;
   /** Lab « Le Québec des MRC ». Présent = `MrcMap` remplace `LabMap`. */
   mrc?: LabMrcConfig;
+  /** Lab « Le Québec éolien en 3D ». Présent = `EolienMap` remplace `LabMap`. */
+  eolien?: LabEolienConfig;
   /**
    * Lab « trois modes » : trois taches de 15 min superposées (à pied, à vélo,
    * en auto), une carte par mode sous la carte. Présent = `ModesMap` remplace

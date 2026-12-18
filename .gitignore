@@ -51,6 +51,8 @@ next-env.d.ts
 /geodata/**/*
 !/geodata/**/
 !/geodata/**/*.md
+# notes personnelles de recherche d'emploi (noms de personnes) : jamais en ligne.
+/geodata/10-eolien/pesca_eolico_geomatica.md
 
 # vidéos de carte (scripts/video) — images brutes et rendus, régénérables.
 # Une vidéo retenue pour le blog se copie dans `public/data/`.

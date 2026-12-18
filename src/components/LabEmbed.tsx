@@ -41,6 +41,17 @@ const ModesMap = dynamic(() => import("./ModesMap"), {
   ),
 });
 
+/**
+ * Le lab « Québec éolien en 3D » : une scène ArcGIS. Le SDK (lourd) ne se charge
+ * que sur cette page.
+ */
+const EolienMap = dynamic(() => import("./EolienMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="topo-pattern-on-dark h-full min-h-[420px] w-full animate-pulse rounded-xl border border-line bg-[#08150f]" />
+  ),
+});
+
 /** Le lab « Québec des MRC » a aussi sa propre carte. */
 const MrcMap = dynamic(() => import("./MrcMap"), {
   ssr: false,
@@ -79,7 +90,9 @@ export default function LabEmbed({
           : "m-0 h-[70vh] min-h-[420px] sm:h-[78vh]"
       }
     >
-      {lab.mrc ? (
+      {lab.eolien ? (
+        <EolienMap lab={lab} label={title} errorLabel={t("labError")} locale={locale} fill />
+      ) : lab.mrc ? (
         <MrcMap lab={lab} label={title} errorLabel={t("labError")} locale={locale} fill />
       ) : lab.modes ? (
         <ModesMap lab={lab} label={title} errorLabel={t("labError")} locale={locale} fill />

@@ -3,6 +3,7 @@ import demoIsochrones from "./demo-isochrones";
 import lacSaintCharles from "./lac-saint-charles";
 import modesQuebecLevis from "./modes-quebec-levis";
 import mrcQuebec from "./mrc-quebec";
+import quebecEolien3d from "./quebec-eolien-3d";
 import tramwayQuebec from "./tramway-quebec";
 import veloQuebecLevis from "./velo-quebec-levis";
 
@@ -28,6 +29,7 @@ export const LABS = {
   "lac-saint-charles": lacSaintCharles,
   "modes-quebec-levis": modesQuebecLevis,
   "mrc-quebec": mrcQuebec,
+  "quebec-eolien-3d": quebecEolien3d,
   "tramway-quebec": tramwayQuebec,
   "velo-quebec-levis": veloQuebecLevis,
 } as const satisfies Record<string, LabDefinition>;
